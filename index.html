@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" data-auth="out">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مبدل واحدها | طول، دبی، حجم، جرم و زمان</title>
+<meta name="description" content="مبدل آنلاین و آفلاین واحدهای طول، دبی، حجم، جرم و زمان با رابط فارسی؛ همه‌چیز در مرورگر شما محاسبه می‌شود.">
+<meta name="theme-color" content="#5b5bd6" id="themeColor">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b5bd6'/%3E%3Cpath d='M18 25h27l-6-6M46 39H19l6 6' stroke='%23fff' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap">
+<style>
+  :root {
+    --bg: #f3f4fa;
+    --surface: #ffffff;
+    --surface-2: #f7f8fc;
+    --text: #1b1d2b;
+    --muted: #63687d;
+    --border: #e2e4ee;
+    --accent: #5b5bd6;
+    --accent-ink: #ffffff;
+    --accent-strong: #4747c9;
+    --accent-soft: #eceefc;
+    --accent-soft-2: #e2e5fb;
+    --bubble-1: rgba(91, 91, 214, .18);
+    --bubble-2: rgba(236, 72, 153, .13);
+    --shadow: 0 1px 2px rgba(27, 29, 43, .05), 0 16px 40px -18px rgba(27, 29, 43, .22);
+    --ring: rgba(91, 91, 214, .45);
+    --danger: #c2263c;
+    --ok: #15803d;
+  }
+  html[data-theme="dark"] {
+    --bg: #0d0f17;
+    --surface: #151826;
+    --surface-2: #1b1f30;
+    --text: #edeef6;
+    --muted: #9ca3bb;
+    --border: #292e44;
+    --accent: #8f8ff2;
+    --accent-ink: #0d0f17;
+    --accent-strong: #a9a9ff;
+    --accent-soft: rgba(143, 143, 242, .16);
+    --accent-soft-2: rgba(143, 143, 242, .26);
+    --bubble-1: rgba(99, 102, 241, .22);
+    --bubble-2: rgba(236, 72, 153, .12);
+    --shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 18px 40px -20px rgba(0, 0, 0, .7);
+    --ring: rgba(143, 143, 242, .6);
+    --danger: #ff8aa0;
+    --ok: #6fd598;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Vazirmatn", "Segoe UI", "Noto Sans Arabic", "Iranian Sans", Tahoma, sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--text);
+    background: var(--bg);
+    transition: background-color .25s ease, color .25s ease;
+  }
+  body::before, body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(70px);
+    pointer-events: none;
+    z-index: -1;
+  }
+  body::before {
+    width: 46vmax; height: 46vmax; top: -16vmax; inset-inline-start: -10vmax;
+    background: var(--bubble-1);
+  }
+  body::after {
+    width: 38vmax; height: 38vmax; bottom: -18vmax; inset-inline-end: -8vmax;
+    background: var(--bubble-2);
+  }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+  .num {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+  .num sup { font-size: .62em; vertical-align: super; line-height: 0; }
+  .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 clamp(.75rem, 3vw, 1.5rem) 3rem; }
+
+  /* header */
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: 1rem 0 0; }
+  .brand { display: flex; align-items: center; gap: .7rem; margin-inline-end: auto; text-decoration: none; color: inherit; }
+  .brand-mark {
+    width: 44px; height: 44px; border-radius: 13px; flex: none;
+    display: grid; place-items: center;
+    background: linear-gradient(140deg, var(--accent), #8b5cf6 60%, #ec4899);
+    color: #fff; box-shadow: 0 8px 18px -8px var(--accent);
+  }
+  .brand-mark svg { width: 26px; height: 26px; }
+  .brand-name { font-weight: 800; font-size: 1.125rem; line-height: 1.3; }
+  .brand-sub { font-size: .78rem; color: var(--muted); line-height: 1.3; }
+
+  .seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); }
+  .seg button {
+    border: 0; background: transparent; border-radius: 999px; padding: .28rem .8rem;
+    font-size: .85rem; font-weight: 500; color: var(--muted); line-height: 1.6; white-space: nowrap;
+    transition: background-color .2s, color .2s;
+  }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface);
+    display: grid; place-items: center; box-shadow: var(--shadow); color: var(--text);
+    transition: transform .15s, background-color .2s;
+  }
+  .icon-btn:active { transform: scale(.94); }
+  .icon-btn svg { width: 20px; height: 20px; }
+  html[data-theme="light"] .moon { display: none; }
+  html[data-theme="dark"] .sun { display: none; }
+
+  /* hero */
+  .hero { padding: clamp(1.25rem, 4vw, 2.25rem) 0 0; }
+  .hero h1 {
+    margin: 0 0 .35rem;
+    font-size: clamp(1.75rem, 4.6vw, 2.75rem);
+    font-weight: 800; line-height: 1.35;
+    background: linear-gradient(90deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p { margin: 0; color: var(--muted); max-width: 42rem; }
+
+  /* tabs */
+  .tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 1rem; padding: 4px; }
+  @media (max-width: 720px) { .tab { flex: 1 1 auto; justify-content: center; padding-inline: .75rem; } }
+  .tab {
+    flex: none; display: inline-flex; align-items: center; gap: .5rem;
+    padding: .5rem .95rem; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
+    font-weight: 700; font-size: .95rem; color: var(--muted);
+    transition: background-color .2s, color .2s, transform .15s;
+  }
+  .tab svg { width: 18px; height: 18px; }
+  .tab:hover { color: var(--text); }
+  .tab:active { transform: scale(.97); }
+  .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+  /* converter card */
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+    box-shadow: var(--shadow); padding: clamp(1rem, 2.6vw, 1.5rem);
+  }
+  .grid-convert { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: .75rem; align-items: stretch; }
+  .field { min-width: 0; }
+  .field label { display: block; font-size: .82rem; font-weight: 700; color: var(--muted); margin-bottom: .3rem; }
+  .in-text {
+    width: 100%; height: 3rem; border-radius: 14px; border: 1.5px solid var(--border);
+    background: var(--surface-2); padding: 0 1rem; font-size: clamp(1rem, 2.4vw, 1.2rem); font-weight: 700;
+    text-align: center; transition: border-color .15s, box-shadow .15s, background-color .25s;
+  }
+  .in-text::placeholder { color: var(--muted); font-weight: 500; opacity: .7; }
+  .in-text:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); background: var(--surface); }
+  .in-text.is-invalid { border-color: var(--danger); box-shadow: 0 0 0 4px color-mix(in srgb, var(--danger) 15%, transparent); }
+  .select {
+    position: relative;
+  }
+  .select select {
+    width: 100%; height: 3rem; border-radius: 14px; border: 1.5px solid var(--border);
+    background-color: var(--surface-2); padding: 0 2.6rem 0 1rem; font-size: 1rem; font-weight: 700;
+    appearance: none; -webkit-appearance: none; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888899' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-size: 18px; background-position: left .85rem center;
+    transition: border-color .15s, box-shadow .15s, background-color .25s;
+  }
+  .select select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); background-color: var(--surface); }
+  .select option { background: var(--surface); color: var(--text); }
+  .field .stack { display: grid; gap: .6rem; }
+  .swap { align-self: end; justify-self: center; margin-bottom: .1rem; }
+  .swap .icon-btn { width: 46px; height: 46px; background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 10px 20px -10px var(--accent); }
+  .swap .icon-btn svg { width: 22px; height: 22px; transition: transform .3s ease; }
+  .swap .icon-btn:hover svg { transform: rotate(180deg); }
+  .swap .icon-btn:active svg { transform: rotate(360deg); }
+
+  .result {
+    margin-top: .9rem; border-radius: 18px; padding: 1rem 1.25rem 1.1rem;
+    background: linear-gradient(135deg, var(--accent-soft), var(--accent-soft-2));
+    border: 1px solid transparent; position: relative;
+  }
+  .result-top { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+  .result-top h2 { margin: 0; font-size: .82rem; font-weight: 700; color: var(--muted); margin-inline-end: auto; }
+  .chip-btn {
+    display: inline-flex; align-items: center; gap: .35rem; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface); padding: .28rem .8rem; font-size: .82rem; font-weight: 700;
+    transition: transform .15s, background-color .2s;
+  }
+  .chip-btn svg { width: 15px; height: 15px; }
+  .chip-btn:hover { background: var(--surface-2); }
+  .chip-btn:active { transform: scale(.96); }
+  .chip-btn.is-done { color: var(--ok); border-color: currentColor; }
+  .result-value {
+    margin-top: .3rem; font-weight: 800; font-size: clamp(1.5rem, 4.8vw, 2.4rem); line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .result-value.is-empty { color: var(--muted); font-weight: 500; font-size: clamp(1rem, 2.6vw, 1.2rem); }
+  .result-unit { font-weight: 700; font-size: clamp(1rem, 2.4vw, 1.15rem); color: var(--accent-strong); }
+  .result-formula { margin-top: .15rem; color: var(--muted); font-size: .88rem; }
+
+  /* all units */
+  .all { margin-top: 1rem; }
+  .all-head { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-bottom: .85rem; }
+  .all-head h2 { margin: 0; font-size: 1.1rem; font-weight: 800; }
+  .all-head .count { font-size: .8rem; color: var(--muted); }
+  .search { position: relative; margin-inline-start: auto; flex: 1 1 13rem; max-width: 22rem; min-width: 0; }
+  .search svg { position: absolute; inset-inline-start: .8rem; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--muted); pointer-events: none; }
+  .search input {
+    width: 100%; height: 2.6rem; border-radius: 999px; border: 1.5px solid var(--border);
+    background: var(--surface-2); padding: 0 1rem 0 2.5rem; font-size: .95rem;
+  }
+  html[dir="rtl"] .search input { padding: 0 1.1rem 0 2.5rem; }
+  html[dir="rtl"] .search svg { inset-inline-start: auto; inset-inline-end: .8rem; }
+  .search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); background: var(--surface); }
+  .hint { color: var(--muted); font-size: .82rem; margin: 0; width: 100%; }
+  .units { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: .5rem; }
+  .unit-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name val" "ref ref";
+    column-gap: .75rem; align-items: center; text-align: start; width: 100%;
+    padding: .55rem .8rem; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2);
+    transition: border-color .15s, background-color .15s, transform .12s;
+  }
+  .unit-row:hover { border-color: var(--accent); background: var(--surface); }
+  .unit-row:active { transform: scale(.985); }
+  .unit-row .ur-name { grid-area: name; font-weight: 700; font-size: .93rem; line-height: 1.5; min-width: 0; }
+  .unit-row .ur-sym { grid-area: name; justify-self: end; direction: ltr; font-size: .78rem; color: var(--muted); padding-inline-start: .5rem; }
+  .unit-row .ur-val { grid-area: val; font-weight: 700; font-size: .93rem; color: var(--accent-strong); white-space: nowrap; }
+  .unit-row .ur-ref { grid-area: ref; color: var(--muted); font-size: .76rem; line-height: 1.5; min-width: 0; overflow-wrap: anywhere; }
+  .unit-row .ur-ref .num { font-size: inherit; }
+  .unit-row.is-to { border-color: var(--accent); background: var(--accent-soft); }
+  .unit-row.is-to::after {
+    content: "مقصد"; grid-area: val2; display: none;
+  }
+  .unit-row.is-from .ur-name { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .2em; }
+  .empty { color: var(--muted); text-align: center; padding: 1.5rem 0; }
+
+  /* quick conversions */
+  .quick h2 { font-size: 1.1rem; font-weight: 800; margin: 1.75rem 0 .35rem; }
+  .quick > p { margin: 0 0 .85rem; color: var(--muted); font-size: .9rem; }
+  .quick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: .6rem; }
+  .quick-card {
+    text-align: start; border-radius: 16px; border: 1px solid var(--border); background: var(--surface);
+    box-shadow: var(--shadow); padding: .8rem .95rem; display: grid; gap: .15rem;
+    transition: transform .15s, border-color .15s;
+  }
+  .quick-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .quick-card .qc-title { font-weight: 700; font-size: .88rem; }
+  .quick-card .qc-val { color: var(--accent-strong); font-weight: 700; font-size: .95rem; overflow-wrap: anywhere; }
+
+  /* notes */
+  .notes { margin-top: 1.75rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .75rem; }
+  .note { border-radius: 18px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); padding: .9rem 1rem; }
+  .note h3 { margin: 0 0 .2rem; font-size: .95rem; font-weight: 800; display: flex; align-items: center; gap: .45rem; }
+  .note h3 svg { width: 19px; height: 19px; color: var(--accent); flex: none; }
+  .note p { margin: 0; font-size: .86rem; color: var(--muted); }
+  .note .num { color: var(--text); font-weight: 700; }
+
+  footer { margin-top: 2.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .84rem; display: flex; flex-wrap: wrap; gap: .35rem 1rem; justify-content: space-between; }
+
+  /* auth: login screen, user box, log modal */
+  html[data-auth="out"] #appView { display: none; }
+  #loginView {
+    position: fixed; inset: 0; z-index: 30; display: none;
+    place-items: center; padding: 1rem; overflow-y: auto; background: var(--bg);
+  }
+  html[data-auth="out"] #loginView { display: grid; }
+  .login-card {
+    width: 100%; max-width: 24rem; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 22px; box-shadow: var(--shadow); padding: 1.5rem;
+  }
+  .login-card .brand-mark { width: 56px; height: 56px; border-radius: 16px; margin: 0 auto .75rem; }
+  .login-card .brand-mark svg { width: 30px; height: 30px; }
+  .login-card h1 { margin: 0 0 .2rem; font-size: 1.2rem; font-weight: 800; text-align: center; }
+  .login-sub { margin: 0 0 1.1rem; color: var(--muted); font-size: .86rem; text-align: center; }
+  .login-field { margin-bottom: .7rem; }
+  .login-field label { display: block; font-size: .82rem; font-weight: 700; color: var(--muted); margin-bottom: .25rem; }
+  .login-field input {
+    width: 100%; height: 2.9rem; border-radius: 12px; border: 1.5px solid var(--border);
+    background: var(--surface-2); padding: 0 .9rem; font-size: 1rem; direction: ltr; text-align: center;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .login-field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); background: var(--surface); }
+  .login-err { color: var(--danger); font-size: .85rem; font-weight: 700; min-height: 1.5rem; margin: 0 0 .3rem; text-align: center; }
+  .login-btn {
+    width: 100%; height: 2.9rem; border: 0; border-radius: 12px; background: var(--accent);
+    color: var(--accent-ink); font-weight: 800; font-size: 1rem; transition: transform .15s, background-color .2s;
+  }
+  .login-btn:hover { background: var(--accent-strong); }
+  .login-btn:active { transform: scale(.98); }
+  .login-hint { margin: 1rem 0 0; font-size: .8rem; color: var(--muted); background: var(--surface-2); border-radius: 12px; padding: .6rem .8rem; line-height: 1.8; }
+  .userbox { display: none; align-items: center; flex-wrap: wrap; gap: .4rem; }
+  html[data-auth="in"] .userbox { display: inline-flex; }
+  .user-chip {
+    display: inline-flex; align-items: center; gap: .45rem; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 999px; padding: .22rem .85rem;
+    font-weight: 700; font-size: .86rem; box-shadow: var(--shadow); white-space: nowrap;
+  }
+  .user-chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); flex: none; }
+  #logModal {
+    position: fixed; inset: 0; z-index: 40; display: none; padding: 1rem;
+    background: rgba(9, 11, 20, .45);
+  }
+  #logModal.open { display: grid; place-items: center; }
+  .log-card {
+    width: 100%; max-width: 34rem; max-height: min(82vh, 34rem); display: flex; flex-direction: column;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  .log-head { display: flex; align-items: center; gap: .5rem; padding: .85rem 1.1rem; border-bottom: 1px solid var(--border); }
+  .log-head h2 { margin: 0; font-size: .98rem; font-weight: 800; margin-inline-end: auto; }
+  .log-head .icon-btn { width: 34px; height: 34px; box-shadow: none; }
+  .log-body { overflow-y: auto; padding: .7rem 1.1rem 1rem; }
+  .log-meta { margin: 0 0 .6rem; color: var(--muted); font-size: .8rem; }
+  .log-table-wrap { overflow-x: auto; }
+  .log-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  .log-table th, .log-table td { text-align: start; padding: .45rem .6rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .log-table th { color: var(--muted); font-weight: 700; font-size: .78rem; }
+  .log-empty { color: var(--muted); text-align: center; padding: 1.1rem 0; margin: 0; }
+  .badge { display: inline-block; border-radius: 999px; padding: .08rem .65rem; font-size: .78rem; font-weight: 700; }
+  .b-in { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+  .b-out { background: color-mix(in srgb, var(--danger) 16%, transparent); color: var(--danger); }
+  html[data-auth="out"] .peek { display: none !important; }
+
+  /* toast + mobile peek */
+  .toast {
+    position: fixed; left: 50%; bottom: 1.25rem; transform: translate(-50%, 20px); z-index: 50;
+    background: var(--text); color: var(--surface); border-radius: 999px; padding: .4rem 1rem; font-size: .86rem; font-weight: 700;
+    opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: calc(100% - 2rem); text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .peek { display: none; }
+
+  @media (max-width: 720px) {
+    .grid-convert { grid-template-columns: minmax(0, 1fr); }
+    .swap { grid-row: 1; justify-self: center; align-self: center; }
+    .field-from { grid-row: 2; }
+    .field-to { grid-row: 3; }
+    .swap .icon-btn { width: 42px; height: 42px; }
+    .swap .icon-btn svg { transform: rotate(90deg); }
+    .swap .icon-btn:hover svg { transform: rotate(270deg); }
+    .peek {
+      display: block; position: fixed; z-index: 15; inset-inline: .75rem; bottom: .75rem;
+      border-radius: 16px; border: 1px solid var(--accent); background: var(--surface);
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .35); padding: .5rem 1rem; text-align: start;
+      transform: translateY(130%); transition: transform .25s ease; font-size: .9rem; width: calc(100% - 1.5rem);
+    }
+    .peek.show { transform: translateY(0); }
+    .peek .num { font-weight: 800; color: var(--accent-strong); font-size: 1.05rem; }
+    .toast { bottom: 4.75rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<svg hidden aria-hidden="true">
+  <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v13m0 0-3-3m3 3 3-3M17 20V7m0 0-3 3m3-3 3 3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></symbol>
+  <symbol id="i-length" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14.6 14.6 3a1.5 1.5 0 0 1 2.1 0l4.3 4.3a1.5 1.5 0 0 1 0 2.1L9.4 21a1.5 1.5 0 0 1-2.1 0l-4.3-4.3a1.5 1.5 0 0 1 0-2.1z"/><path d="m7.5 10.5 2 2M10.5 7.5l2 2M13.5 4.5l2 2"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/><path d="M9 14.5c1 .8 2 .8 3 0s2-.8 3 0"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></symbol>
+  <symbol id="i-mass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M9.4 8.3h5.2l4.3 10.4a1.5 1.5 0 0 1-1.4 2.1H6.5a1.5 1.5 0 0 1-1.4-2.1z"/></symbol>
+  <symbol id="i-time" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17-5-5 5-5"/><path d="M5 12h12"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+</svg>
+
+<div id="loginView">
+  <form class="login-card" id="loginForm" novalidate>
+    <span class="brand-mark"><svg><use href="#i-swap"/></svg></span>
+    <h1 id="loginTitle">ورود به مبدل واحدها</h1>
+    <p class="login-sub">برای استفاده از مبدل، با یکی از کاربران نمونه وارد شوید.</p>
+    <div class="login-field">
+      <label for="loginUser">نام کاربری</label>
+      <input id="loginUser" type="text" inputmode="numeric" autocomplete="username" dir="ltr">
+    </div>
+    <div class="login-field">
+      <label for="loginPass">رمز عبور</label>
+      <input id="loginPass" type="password" autocomplete="current-password" dir="ltr">
+    </div>
+    <p class="login-err" id="loginErr" role="alert"></p>
+    <button type="submit" class="login-btn">ورود</button>
+    <p class="login-hint">کاربران نمونه: <bdi dir="ltr">1</bdi> تا <bdi dir="ltr">5</bdi> — نام کاربری و رمز عبور هر کاربر یکسان است؛ مثلاً کاربر <bdi dir="ltr">2</bdi> با رمز <bdi dir="ltr">2</bdi> وارد می‌شود. ارقام فارسی (۱ تا ۵) هم پذیرفته می‌شود.</p>
+  </form>
+</div>
+
+<div id="appView">
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#" id="brand">
+      <span class="brand-mark"><svg><use href="#i-swap"/></svg></span>
+      <span>
+        <span class="brand-name">مبدل واحدها</span><br>
+        <span class="brand-sub">آفلاین · بدون سرور</span>
+      </span>
+    </a>
+    <div class="seg" role="group" aria-label="شکل نمایش ارقام">
+      <button type="button" data-fa="1" aria-pressed="true">ارقام فارسی ۱۲۳</button>
+      <button type="button" data-fa="0" aria-pressed="false">ارقام لاتین 123</button>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="تغییر پوسته روشن و تاریک" title="حالت روشن و تاریک">
+      <svg class="sun"><use href="#i-sun"/></svg><svg class="moon"><use href="#i-moon"/></svg>
+    </button>
+    <div class="userbox" id="userbox">
+      <span class="user-chip"><span class="dot"></span><span id="userName"></span></span>
+      <button type="button" class="chip-btn" id="logBtn"><svg><use href="#i-list"/></svg><span>لاگ من</span></button>
+      <button type="button" class="chip-btn" id="logoutBtn"><svg><use href="#i-logout"/></svg><span>خروج</span></button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>هر واحد را در یک لحظه تبدیل کنید</h1>
+    <p>طول، دبی، حجم، جرم و زمان را از هر واحدی به هر واحد دیگر تبدیل کنید. همه‌ی محاسبه‌ها همین‌جا در مرورگر شما انجام می‌شود و به اینترنت نیاز ندارد.</p>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="دسته‌بندی واحدها" id="tabs"></nav>
+
+  <main>
+    <section class="card" aria-labelledby="convTitle">
+      <h2 id="convTitle" class="sr-title">تبدیل واحد</h2>
+      <div class="grid-convert">
+        <div class="field field-from">
+          <label for="valueInput">مقدار</label>
+          <input class="in-text" id="valueInput" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="۱" aria-describedby="inputHint">
+          <div class="select">
+            <label class="sr-title" for="fromSelect">واحد مبدأ</label>
+            <select id="fromSelect"></select>
+          </div>
+        </div>
+        <div class="swap">
+          <button type="button" class="icon-btn" id="swapBtn" aria-label="جابه‌جا کردن واحدها" title="جابه‌جا کردن">
+            <svg><use href="#i-swap"/></svg>
+          </button>
+        </div>
+        <div class="field field-to">
+          <label for="toSelect">تبدیل به</label>
+          <div class="select">
+            <select id="toSelect"></select>
+          </div>
+        </div>
+      </div>
+      <span id="inputHint" hidden>عدد را با ارقام فارسی یا لاتین وارد کنید؛ شکل نمادین مانند 2.5e3 هم پذیرفته می‌شود.</span>
+
+      <div class="result" id="resultCard" aria-live="polite">
+        <div class="result-top">
+          <h2>نتیجه</h2>
+          <button type="button" class="chip-btn" id="copyBtn"><svg><use href="#i-copy"/></svg><span>کپی نتیجه</span></button>
+          <button type="button" class="chip-btn" id="linkBtn"><svg><use href="#i-link"/></svg><span>کپی لینک این تبدیل</span></button>
+        </div>
+        <div class="result-value" id="resultValue">—</div>
+        <p class="result-formula" id="resultFormula"></p>
+      </div>
+    </section>
+
+    <section class="card all" aria-labelledby="allTitle">
+      <div class="all-head">
+        <h2 id="allTitle">همه‌ی واحدها</h2>
+        <span class="count" id="unitCount"></span>
+        <div class="search">
+          <svg aria-hidden="true"><use href="#i-search"/></svg>
+          <input type="search" id="searchInput" placeholder="جستجوی نام یا نماد واحد…" aria-label="جستجوی واحد">
+        </div>
+        <p class="hint">روی هر ردیف بزنید تا واحد مقصد شود. عدد هر ردیف، معادل مقدار شما در آن واحد است.</p>
+      </div>
+      <div class="units" id="unitList"></div>
+    </section>
+
+    <section class="quick" aria-labelledby="quickTitle">
+      <h2 id="quickTitle">تبدیل‌های پرکاربرد</h2>
+      <p>هر کارت را بزنید تا همان تبدیل در بالای صفحه باز شود.</p>
+      <div class="quick-grid" id="quickGrid"></div>
+    </section>
+
+    <section class="notes" aria-label="قراردادهای محاسبه">
+      <div class="note">
+        <h3><svg><use href="#i-info"/></svg>واحدهای پایه</h3>
+        <p>هر دسته یک واحد پایه دارد: متر برای طول، متر مکعب بر ثانیه برای دبی، متر مکعب برای حجم، کیلوگرم برای جرم و ثانیه برای زمان. همه‌ی واحدها نسبت به همین پایه‌ها تعریف شده‌اند.</p>
+      </div>
+      <div class="note">
+        <h3><svg><use href="#i-info"/></svg>ماه و سال</h3>
+        <p>«سال میانه‌ای» دقیقاً <span class="num">365.25</span> روز است و «ماه» یک دوازدهم همین سال یعنی <span class="num">30.4375</span> روز است. این‌ها قراردادهای محاسباتی‌اند و با تقویم واقعی کمی فرق دارند.</p>
+      </div>
+      <div class="note">
+        <h3><svg><use href="#i-info"/></svg>گالن و بشکه</h3>
+        <p>گالن آمریکا <span class="num">3.785411784</span> لیتر و گالن انگلیسی <span class="num">4.54609</span> لیتر است. یک بشکه‌ی نفتی <span class="num">42</span> گالن آمریکا یعنی <span class="num">158.987294928</span> لیتر است.</p>
+      </div>
+      <div class="note">
+        <h3><svg><use href="#i-info"/></svg>دقت نمایش</h3>
+        <p>نتیجه‌ها با <span class="num">12</span> رقم معنادار گرد می‌شوند و از خطای ممیز شناور پاک می‌شوند؛ مثلاً یک مایل دقیقاً <span class="num">1.609344</span> کیلومتر نشان داده می‌شود. مقادیر خیلی بزرگ یا خیلی کوچک به شکل توانی نوشته می‌شوند.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>مبدل واحدها · با HTML، CSS و JavaScript خالص، بدون فریم‌ورک و بدون وابستگی به سرور</span>
+    <span>طول · دبی · حجم · جرم · زمان</span>
+  </footer>
+</div>
+
+<button type="button" class="peek" id="peek" aria-label="بازگشت به نتیجه"><span id="peekText"></span></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div id="logModal" role="dialog" aria-modal="true" aria-labelledby="logTitle">
+  <div class="log-card">
+    <div class="log-head">
+      <h2 id="logTitle">لاگ ورود و خروج</h2>
+      <button type="button" class="icon-btn" id="logClose" aria-label="بستن پنجرهٔ لاگ"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <div class="log-body">
+      <p class="log-meta" id="logMeta"></p>
+      <div class="log-table-wrap" id="logTableWrap">
+        <table class="log-table">
+          <thead><tr><th scope="col">#</th><th scope="col">رویداد</th><th scope="col">زمان (تقویم شمسی)</th></tr></thead>
+          <tbody id="logRows"></tbody>
+        </table>
+      </div>
+      <p class="log-empty" id="logEmpty" hidden>هنوز رویدادی برای این کاربر ثبت نشده است.</p>
+    </div>
+  </div>
+</div>
+</div><!-- /appView -->
+
+<style>.sr-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+
+<script>
+(function () {
+  'use strict';
+
+  /* exact definitions */
+  var IN = 0.0254, FT = 0.3048, YD = 0.9144;
+  var LB = 0.45359237;
+  var GAL_US = 3.785411784e-3, GAL_UK = 4.54609e-3;
+  var FT3 = 0.028316846592;
+  var AUU = 149597870700;
+  var YEAR = 365.25 * 86400;              /* Julian (mean) year in seconds */
+  var DAY = 86400, HOUR = 3600, MIN = 60;
+
+  function u(id, name, sym, f, kw) { return { id: id, name: name, sym: sym, f: f, kw: (kw || '').toLowerCase() }; }
+
+  var CATS = [
+    { id: 'length', name: 'طول', icon: 'i-length', base: 'm', def: ['km', 'mi'], units: [
+      u('nm', 'نانومتر', 'nm', 1e-9, 'nanometer'),
+      u('um', 'میکرومتر', 'µm', 1e-6, 'micrometer micron'),
+      u('mm', 'میلی‌متر', 'mm', 1e-3, 'millimeter'),
+      u('cm', 'سانتی‌متر', 'cm', 1e-2, 'centimeter'),
+      u('m', 'متر', 'm', 1, 'meter metre'),
+      u('km', 'کیلومتر', 'km', 1000, 'kilometer'),
+      u('in', 'اینچ', 'in', IN, 'inch'),
+      u('ft', 'فوت', 'ft', FT, 'foot feet'),
+      u('yd', 'یارد', 'yd', YD, 'yard'),
+      u('mi', 'مایل', 'mi', 5280 * FT, 'mile'),
+      u('nmi', 'مایل دریایی', 'nmi', 1852, 'nautical'),
+      u('au', 'واحد نجومی', 'au', AUU, 'astronomical'),
+      u('ly', 'سال نوری', 'ly', 299792458 * YEAR, 'light year'),
+      u('pc', 'پارسک', 'pc', AUU * 648000 / Math.PI, 'parsec')
+    ] },
+    { id: 'flow', name: 'دبی', icon: 'i-flow', base: 'm3s', def: ['Lmin', 'm3h'], units: [
+      u('mLs', 'سانتی‌متر مکعب بر ثانیه', 'cm³/s', 1e-6, 'cubic centimeter'),
+      u('Ls', 'لیتر بر ثانیه', 'L/s', 1e-3),
+      u('Lmin', 'لیتر بر دقیقه', 'L/min', 1e-3 / MIN, 'lpm'),
+      u('Lh', 'لیتر بر ساعت', 'L/h', 1e-3 / HOUR, 'lph'),
+      u('m3s', 'متر مکعب بر ثانیه', 'm³/s', 1, 'cms'),
+      u('m3min', 'متر مکعب بر دقیقه', 'm³/min', 1 / MIN),
+      u('m3h', 'متر مکعب بر ساعت', 'm³/h', 1 / HOUR, 'cmh'),
+      u('m3d', 'متر مکعب بر روز', 'm³/d', 1 / DAY),
+      u('MLD', 'میلیون لیتر در روز', 'MLD', 1000 / DAY, 'mld'),
+      u('gpm', 'گالن آمریکا بر دقیقه', 'gal/min', GAL_US / MIN, 'gpm'),
+      u('galh', 'گالن آمریکا بر ساعت', 'gal/h', GAL_US / HOUR),
+      u('cfs', 'فوت مکعب بر ثانیه', 'ft³/s', FT3),
+      u('cfm', 'فوت مکعب بر دقیقه', 'ft³/min', FT3 / MIN, 'cfm'),
+      u('cfh', 'فوت مکعب بر ساعت', 'ft³/h', FT3 / HOUR, 'cfh'),
+      u('MGD', 'میلیون گالن در روز', 'MGD', 1e6 * GAL_US / DAY, 'mgd')
+    ] },
+    { id: 'volume', name: 'حجم', icon: 'i-volume', base: 'm3', def: ['L', 'galUS'], units: [
+      u('uL', 'میکرولیتر', 'µL', 1e-9, 'microliter'),
+      u('mL', 'میلی‌لیتر', 'mL', 1e-6, 'milliliter'),
+      u('cL', 'سانتی‌لیتر', 'cL', 1e-5, 'centiliter'),
+      u('dL', 'دسی‌لیتر', 'dL', 1e-4, 'deciliter'),
+      u('L', 'لیتر', 'L', 1e-3, 'liter litre'),
+      u('hL', 'هکتولیتر', 'hL', 0.1, 'hectoliter'),
+      u('mm3', 'میلی‌متر مکعب', 'mm³', 1e-9),
+      u('cm3', 'سانتی‌متر مکعب', 'cm³', 1e-6),
+      u('dm3', 'دسی‌متر مکعب', 'dm³', 1e-3),
+      u('m3', 'متر مکعب', 'm³', 1),
+      u('in3', 'اینچ مکعب', 'in³', Math.pow(IN, 3)),
+      u('ft3', 'فوت مکعب', 'ft³', FT3),
+      u('yd3', 'یارد مکعب', 'yd³', Math.pow(YD, 3)),
+      u('tsp', 'قاشق چای‌خوری (آمریکا)', 'tsp', GAL_US / 768, 'teaspoon'),
+      u('tbsp', 'قاشق غذاخوری (آمریکا)', 'tbsp', GAL_US / 256, 'tablespoon'),
+      u('floz', 'اونس مایع (آمریکا)', 'fl oz', GAL_US / 128, 'fluid ounce'),
+      u('cup', 'فنجان (آمریکا)', 'cup', GAL_US / 16, 'us legal'),
+      u('cupL', 'فنجان قانونی (۲۴۰ میلی‌لیتر)', 'cup (240 mL)', 240e-6),
+      u('pt', 'پینت (آمریکا)', 'pt', GAL_US / 8, 'pint'),
+      u('qt', 'کوارت (آمریکا)', 'qt', GAL_US / 4, 'quart'),
+      u('galUS', 'گالن آمریکا', 'gal', GAL_US, 'gallon us'),
+      u('galUK', 'گالن انگلیس', 'gal (UK)', GAL_UK, 'gallon imperial uk'),
+      u('ptUK', 'پینت انگلیس', 'pt (UK)', GAL_UK / 8),
+      u('bbl', 'بشکه نفت (۴۲ گالن آمریکا)', 'bbl', 42 * GAL_US, 'barrel petroleum')
+    ] },
+    { id: 'mass', name: 'جرم', icon: 'i-mass', base: 'kg', def: ['kg', 'lb'], units: [
+      u('ug', 'میکروگرم', 'µg', 1e-9, 'microgram'),
+      u('mg', 'میلی‌گرم', 'mg', 1e-6, 'milligram'),
+      u('g', 'گرم', 'g', 1e-3, 'gram'),
+      u('kg', 'کیلوگرم', 'kg', 1, 'kilogram'),
+      u('t', 'تن (متریک)', 't', 1000, 'tonne ton'),
+      u('ct', 'قیراط', 'ct', 2e-4, 'carat'),
+      u('oz', 'اونس', 'oz', LB / 16, 'ounce'),
+      u('lb', 'پوند', 'lb', LB, 'pound'),
+      u('st', 'استون (انگلیس)', 'st', 14 * LB, 'stone'),
+      u('shtn', 'تن کوتاه (آمریکا)', 'ton (US)', 2000 * LB, 'short ton'),
+      u('ltn', 'تن بلند (انگلیس)', 'ton (UK)', 2240 * LB, 'long ton'),
+      u('amu', 'ثابت جرم اتمی', 'm_u', 1.66053906892e-27, 'atomic mass constant codata')
+    ] },
+    { id: 'time', name: 'زمان', icon: 'i-time', base: 's', def: ['h', 'min'], units: [
+      u('ns', 'نانوثانیه', 'ns', 1e-9, 'nanosecond'),
+      u('us', 'میکروثانیه', 'µs', 1e-6, 'microsecond'),
+      u('ms', 'میلی‌ثانیه', 'ms', 1e-3, 'millisecond'),
+      u('s', 'ثانیه', 's', 1, 'second'),
+      u('min', 'دقیقه', 'min', MIN, 'minute'),
+      u('h', 'ساعت', 'h', HOUR, 'hour'),
+      u('d', 'روز', 'd', DAY, 'day'),
+      u('wk', 'هفته', 'wk', 7 * DAY, 'week'),
+      u('mo', 'ماه (میانه‌ای)', 'mo', YEAR / 12, 'month'),
+      u('season', 'فصل (میانه‌ای)', 'season', YEAR / 4),
+      u('yr365', 'سال (۳۶۵ روز)', 'yr (365 d)', 365 * DAY, 'year'),
+      u('yrLeap', 'سال کبیسه (۳۶۶ روز)', 'yr (366 d)', 366 * DAY),
+      u('yr', 'سال میانه‌ای (۳۶۵٫۲۵ روز)', 'yr', YEAR),
+      u('dec', 'دهه', 'dec', 10 * YEAR, 'decade'),
+      u('cen', 'قرن', 'c', 100 * YEAR, 'century'),
+      u('mil', 'هزاره', 'mil', 1000 * YEAR, 'millennium')
+    ] }
+  ];
+
+  /* pairs shown in the "quick conversions" cards */
+  var QUICK = [
+    ['length', 'km', 'mi'], ['length', 'cm', 'in'], ['length', 'mi', 'km'],
+    ['volume', 'L', 'galUS'], ['volume', 'galUS', 'L'], ['volume', 'tbsp', 'mL'],
+    ['mass', 'kg', 'lb'], ['mass', 'lb', 'kg'], ['mass', 'oz', 'g'],
+    ['flow', 'Lmin', 'm3h'], ['flow', 'gpm', 'Lmin'], ['flow', 'cfm', 'Ls'],
+    ['time', 'h', 'min'], ['time', 'd', 'h'], ['time', 'yr', 'h']
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var valueInput = $('valueInput'), fromSelect = $('fromSelect'), toSelect = $('toSelect');
+  var tabsEl = $('tabs'), listEl = $('unitList'), searchEl = $('searchInput');
+  var resultValue = $('resultValue'), resultFormula = $('resultFormula'), resultCard = $('resultCard');
+  var peek = $('peek'), peekText = $('peekText'), toastEl = $('toast');
+
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) { /* storage unavailable */ } }
+  };
+
+  var state = { cat: 'length', from: 'km', to: 'mi', raw: '1', fa: true, query: '' };
+  var lastHash = '';
+  var toastTimer = null, copyTimer = null;
+
+  function catById(id) { for (var i = 0; i < CATS.length; i++) { if (CATS[i].id === id) return CATS[i]; } return CATS[0]; }
+  function unitById(cat, id) { var us = cat.units; for (var i = 0; i < us.length; i++) { if (us[i].id === id) return us[i]; } return us[0]; }
+  function baseUnit(cat) { return unitById(cat, cat.base); }
+
+  /* ---------- numbers ---------- */
+  function parseNum(raw) {
+    var s = String(raw).trim();
+    if (!s) return NaN;
+    s = s
+      .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[٬\s]/g, '')
+      .replace(/[٫،]/g, '.')
+      .replace(/×10\^?/g, 'e');
+    if (!/^-?\d{1,3}(,\d{3})+$/.test(s)) s = s.replace(/,/g, '.');
+    var m = /^([+-]?)(\d+\.?\d*|\.\d+)(?:e([+-]?\d+))?$/.exec(s);
+    if (!m) return NaN;
+    return parseFloat(m[1] + m[2] + (m[3] ? 'e' + m[3] : ''));
+  }
+
+  function sig(x, prec) { if (!isFinite(x) || x === 0) return x; return Number(x.toPrecision(prec || 12)); }
+
+  function parts(x, prec) {
+    prec = prec || 12;
+    if (!isFinite(x)) return { sci: false, mant: x };
+    if (x === 0) return { sci: false, mant: 0 };
+    var a = Math.abs(x);
+    if (a < 1e-6 || a >= 1e15) {
+      var p = x.toExponential(prec - 1).split('e');
+      var mant = parseFloat(p[0]), exp = parseInt(p[1], 10);
+      if (Math.abs(mant) >= 10) { mant /= 10; exp += 1; }
+      return { sci: true, mant: mant, exp: exp };
+    }
+    return { sci: false, mant: sig(x, prec) };
+  }
+
+  function faDigits(s) { return s.replace(/\d/g, function (d) { return String.fromCharCode(0x06F0 + parseInt(d, 10)); }); }
+
+  function plainText(x, prec) {
+    var p = parts(x, prec);
+    if (p.sci) return p.mant + 'e' + p.exp;
+    return String(p.mant);
+  }
+
+  function htmlNum(x, fa, prec) {
+    var p = parts(x, prec);
+    if (!isFinite(p.mant)) return '—';
+    var s = String(p.mant), neg = s.charAt(0) === '-';
+    if (neg) s = s.slice(1);
+    var bits = s.split('.'), int = bits[0], frac = bits[1] || '';
+    int = int.replace(/\B(?=(\d{3})+(?!\d))/g, fa ? '٬' : ',');
+    var out = (neg ? (fa ? '−' : '-') : '') + int + (frac ? (fa ? '٫' : '.') + frac : '');
+    if (p.sci) {
+      var e = p.exp;
+      var es = (e < 0 ? (fa ? '−' : '-') : '') + Math.abs(e);
+      out += ' ×10<sup>' + (fa ? faDigits(es) : es) + '</sup>';
+    }
+    return fa ? faDigits(out) : out;
+  }
+
+  function faInput(s) { return faDigits(String(s)).replace(/\./g, '٫'); }
+
+  function convert(x, from, to) { return x * from.f / to.f; }
+
+  /* ---------- rendering ---------- */
+  function renderTabs() {
+    tabsEl.innerHTML = '';
+    CATS.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'tab'; b.role = 'tab';
+      b.id = 'tab-' + c.id; b.setAttribute('aria-selected', c.id === state.cat ? 'true' : 'false');
+      b.innerHTML = '<svg aria-hidden="true"><use href="#' + c.icon + '"/></svg>' + c.name;
+      b.addEventListener('click', function () { setCat(c.id); });
+      tabsEl.appendChild(b);
+    });
+  }
+
+  function fillSelect(sel, cat) {
+    sel.innerHTML = '';
+    cat.units.forEach(function (un) {
+      var o = document.createElement('option');
+      o.value = un.id; o.textContent = un.name + ' — ' + un.sym;
+      sel.appendChild(o);
+    });
+  }
+
+  function unitHtml(x, un, fa, prec) {
+    var body = '<span class="num">' + htmlNum(x, fa, prec) + '</span>';
+    return body + ' ' + un.name;
+  }
+
+  function renderResult() {
+    var cat = catById(state.cat);
+    var from = unitById(cat, state.from), to = unitById(cat, state.to);
+    var x = parseNum(state.raw);
+    var empty = state.raw.trim() === '';
+    valueInput.classList.toggle('is-invalid', !empty && !isFinite(x));
+    if (empty) {
+      resultValue.className = 'result-value is-empty';
+      resultValue.textContent = 'یک عدد وارد کنید تا نتیجه اینجا نمایش داده شود.';
+      resultFormula.textContent = '';
+      peekText.textContent = '';
+      return { cat: cat, x: NaN };
+    }
+    if (!isFinite(x)) {
+      resultValue.className = 'result-value is-empty';
+      resultValue.textContent = 'مقدار واردشده معتبر نیست؛ فقط عدد (با ممیز یا شکل e) بنویسید.';
+      resultFormula.textContent = '';
+      peekText.textContent = '';
+      return { cat: cat, x: NaN };
+    }
+    var y = convert(x, from, to);
+    resultValue.className = 'result-value';
+    resultValue.innerHTML = '<span class="num">' + htmlNum(y, state.fa) + '</span> <span class="result-unit">' + to.name + '</span>';
+    resultFormula.innerHTML = '<span class="num">' + htmlNum(x, state.fa) + '</span> ' + from.name + ' = <span class="num">' + htmlNum(y, state.fa) + '</span> ' + to.name;
+    peekText.innerHTML = '<span class="num">' + htmlNum(y, state.fa) + '</span> ' + to.name;
+    return { cat: cat, x: x, from: from, to: to, y: y };
+  }
+
+  function renderList(ctx) {
+    var cat = ctx.cat, base = baseUnit(cat);
+    var q = state.query.trim().toLowerCase();
+    var rows = cat.units.filter(function (un) {
+      if (!q) return true;
+      return (un.name + ' ' + un.sym + ' ' + (un.kw || '')).toLowerCase().indexOf(q) !== -1;
+    });
+    listEl.innerHTML = '';
+    $('unitCount').textContent = rows.length + ' از ' + cat.units.length + ' واحد';
+    if (!rows.length) {
+      var e = document.createElement('p'); e.className = 'empty';
+      e.textContent = 'واحدی با این عبارت در دسته‌ی «' + cat.name + '» پیدا نشد.';
+      listEl.appendChild(e);
+      return;
+    }
+    rows.forEach(function (un) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'unit-row' + (un.id === state.to ? ' is-to' : '') + (un.id === state.from ? ' is-from' : '');
+      var ref = un.id === cat.base ? 'واحد پایه‌ی ' + cat.name : unitHtml(1, base, state.fa) + ' = ' + unitHtml(1 / un.f, un, state.fa);
+      b.innerHTML =
+        '<span class="ur-name">' + un.name + '</span><span class="ur-sym">' + un.sym + '</span>' +
+        '<span class="ur-val num">' + (isFinite(ctx.x) ? htmlNum(convert(ctx.x, ctx.from || base, un), state.fa) : '—') + '</span>' +
+        '<span class="ur-ref">' + ref + '</span>';
+      b.setAttribute('aria-label', 'تبدیل به ' + un.name);
+      b.title = un.id === state.to ? 'واحد مقصد' : 'انتخاب به‌عنوان واحد مقصد';
+      b.addEventListener('click', function () {
+        if (un.id === state.from) doSwap(); else if (un.id !== state.to) { state.to = un.id; update(); }
+      });
+      listEl.appendChild(b);
+    });
+  }
+
+  function renderQuick() {
+    var grid = $('quickGrid');
+    grid.innerHTML = '';
+    QUICK.forEach(function (q) {
+      var c = catById(q[0]), f = unitById(c, q[1]), t = unitById(c, q[2]);
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'quick-card';
+      b.innerHTML = '<span class="qc-title">' + c.name + ' · ' + f.name + ' به ' + t.name + '</span>' +
+        '<span class="qc-val"><span class="num">' + htmlNum(1, state.fa) + '</span> ' + f.sym + ' = <span class="num">' + htmlNum(convert(1, f, t), state.fa, 6) + '</span> ' + t.sym + '</span>';
+      b.addEventListener('click', function () {
+        state.cat = c.id; state.from = f.id; state.to = t.id; state.raw = '1'; state.query = '';
+        searchEl.value = '';
+        update();
+        resultCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      grid.appendChild(b);
+    });
+  }
+
+  function renderDigits() {
+    var btns = document.querySelectorAll('.seg button');
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', (btns[i].getAttribute('data-fa') === '1') === state.fa ? 'true' : 'false');
+  }
+
+  function render() {
+    var cat = catById(state.cat);
+    fillSelect(fromSelect, cat);
+    fillSelect(toSelect, cat);
+    fromSelect.value = state.from;
+    toSelect.value = state.to;
+    valueInput.value = state.fa ? faInput(state.raw) : state.raw;
+    renderTabs();
+    renderDigits();
+    var ctx = renderResult();
+    renderList(ctx);
+  }
+
+  function writeHash() {
+    var p = new URLSearchParams();
+    p.set('c', state.cat); p.set('f', state.from); p.set('t', state.to);
+    var vx = parseNum(state.raw);
+    p.set('v', isFinite(vx) ? plainText(vx) : '1'); p.set('d', state.fa ? 'fa' : 'en');
+    var h = '#' + p.toString();
+    if (h === lastHash) return;
+    lastHash = h;
+    try { history.replaceState(null, '', h); } catch (e) { if (location.hash !== h) location.hash = h; }
+  }
+
+  function update() { render(); writeHash(); }
+
+  function applyHash() {
+    var p = new URLSearchParams(location.hash.slice(1));
+    var c = catById(p.get('c'));
+    state.cat = c.id;
+    state.from = unitById(c, p.get('f')).id;
+    state.to = unitById(c, p.get('t')).id;
+    var v = p.get('v');
+    state.raw = (v && isFinite(parseFloat(v))) ? plainText(parseFloat(v)) : '1';
+    render();
+  }
+
+  /* ---------- actions ---------- */
+  function setCat(id) {
+    var c = catById(id);
+    state.cat = c.id; state.from = c.def[0]; state.to = c.def[1]; state.query = '';
+    searchEl.value = '';
+    update();
+  }
+
+  function doSwap() {
+    var cat = catById(state.cat);
+    var from = unitById(cat, state.from), to = unitById(cat, state.to);
+    var x = parseNum(state.raw);
+    var t = state.from; state.from = state.to; state.to = t;
+    if (isFinite(x)) state.raw = plainText(convert(x, from, to));
+    update();
+  }
+
+  function copyText(text, msg) {
+    function ok() { showToast(msg); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var done = false;
+      try { done = document.execCommand('copy'); } catch (e) { done = false; }
+      document.body.removeChild(ta);
+      if (done) ok(); else showToast('کپی در این مرورگر ممکن نیست');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
+  }
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
+  }
+
+  function applyTheme(mode) {
+    document.documentElement.setAttribute('data-theme', mode);
+    $('themeColor').setAttribute('content', mode === 'dark' ? '#0d0f17' : '#5b5bd6');
+  }
+
+  /* ---------- auth: 5 demo users + per-user login/logout logs ---------- */
+  var USERS = ['1', '2', '3', '4', '5'].map(function (n) { return { id: n, name: 'کاربر ' + faDigits(n) }; });
+  var SESSION_KEY = 'uc.v1.session', USERS_KEY = 'uc.v1.users';
+
+  function normDigits(s) {
+    return String(s)
+      .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); });
+  }
+
+  function userById(id) {
+    for (var i = 0; i < USERS.length; i++) if (USERS[i].id === id) return USERS[i];
+    return null;
+  }
+
+  function loadUserDb() {
+    try {
+      var db = JSON.parse(store.get(USERS_KEY) || '{}');
+      return (db && typeof db === 'object' && !Array.isArray(db)) ? db : {};
+    } catch (e) { return {}; }
+  }
+
+  function saveUserDb(db) { store.set(USERS_KEY, JSON.stringify(db)); }
+
+  /* each user keeps its own log: { "<uid>": { log: [{e:'login'|'logout', t: ISO date}] } } */
+  function addLog(uid, ev) {
+    var db = loadUserDb();
+    if (!db[uid] || !db[uid].log) db[uid] = { log: [] };
+    db[uid].log.push({ e: ev, t: new Date().toISOString() });
+    saveUserDb(db);
+  }
+
+  function currentUserId() { return store.get(SESSION_KEY); }
+
+  function renderAuth() {
+    var uid = currentUserId();
+    if (uid && !userById(uid)) { store.del(SESSION_KEY); uid = null; }
+    document.documentElement.setAttribute('data-auth', uid ? 'in' : 'out');
+    $('userName').textContent = uid ? userById(uid).name : '';
+  }
+
+  function doLogin(u, p) {
+    u = normDigits(u).trim(); p = normDigits(p).trim();
+    if (!u || !p) return 'نام کاربری و رمز عبور را وارد کنید.';
+    if (u !== p || !userById(u)) return 'نام کاربری یا رمز عبور درست نیست.';
+    addLog(u, 'login');
+    store.set(SESSION_KEY, u);
+    renderAuth();
+    showToast('خوش آمدید، ' + userById(u).name);
+    return '';
+  }
+
+  function doLogout() {
+    var uid = currentUserId();
+    if (!uid) return;
+    addLog(uid, 'logout');
+    store.del(SESSION_KEY);
+    closeLog();
+    renderAuth();
+    showToast('از حساب خارج شدید');
+  }
+
+  function fmtLogTime(iso) {
+    return new Date(iso).toLocaleString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }
+
+  function numStr(n) { return '<span class="num">' + (state.fa ? faDigits(String(n)) : String(n)) + '</span>'; }
+
+  function openLog() {
+    var uid = currentUserId();
+    if (!uid) return;
+    var log = (loadUserDb()[uid] || { log: [] }).log || [];
+    $('logTitle').textContent = 'لاگ ورود و خروج — ' + userById(uid).name;
+    $('logMeta').innerHTML = 'تعداد رویدادها: ' + numStr(log.length) + ' · این لاگ فقط در همین مرورگر و فقط برای همین کاربر ذخیره می‌شود.';
+    var rows = log.slice().reverse(); /* newest first */
+    $('logRows').innerHTML = rows.map(function (r, i) {
+      return '<tr><td class="num">' + numStr(log.length - i) + '</td>' +
+        '<td><span class="badge ' + (r.e === 'login' ? 'b-in">ورود' : 'b-out">خروج') + '</span></td>' +
+        '<td>' + fmtLogTime(r.t) + '</td></tr>';
+    }).join('');
+    $('logTableWrap').hidden = rows.length === 0;
+    $('logEmpty').hidden = rows.length > 0;
+    $('logModal').classList.add('open');
+    $('logClose').focus();
+  }
+
+  function closeLog() { $('logModal').classList.remove('open'); }
+
+  $('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = doLogin($('loginUser').value, $('loginPass').value);
+    $('loginErr').textContent = err;
+    if (!err) $('loginPass').value = '';
+  });
+  $('logoutBtn').addEventListener('click', doLogout);
+  $('logBtn').addEventListener('click', openLog);
+  $('logClose').addEventListener('click', closeLog);
+  $('logModal').addEventListener('click', function (e) { if (e.target === $('logModal')) closeLog(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLog(); });
+
+  /* ---------- events ---------- */
+  valueInput.addEventListener('input', function () { state.raw = valueInput.value; update(); });
+  valueInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); valueInput.blur(); } });
+  fromSelect.addEventListener('change', function () {
+    var prev = state.from;
+    state.from = fromSelect.value;
+    if (state.from === state.to) state.to = prev;
+    update();
+  });
+  toSelect.addEventListener('change', function () {
+    var prev = state.to;
+    state.to = toSelect.value;
+    if (state.from === state.to) state.from = prev;
+    update();
+  });
+  $('swapBtn').addEventListener('click', doSwap);
+  $('brand').addEventListener('click', function (e) { e.preventDefault(); setCat('length'); state.raw = '1'; update(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  searchEl.addEventListener('input', function () { state.query = searchEl.value; render(); });
+  $('copyBtn').addEventListener('click', function () {
+    var cat = catById(state.cat), from = unitById(cat, state.from), to = unitById(cat, state.to);
+    var x = parseNum(state.raw);
+    if (!isFinite(x)) { showToast('ابتدا یک عدد معتبر وارد کنید'); return; }
+    copyText(plainText(x) + ' ' + from.sym + ' = ' + plainText(convert(x, from, to)) + ' ' + to.sym, 'نتیجه کپی شد');
+    var btn = $('copyBtn'), span = btn.querySelector('span'), old = span.textContent;
+    btn.classList.add('is-done'); btn.querySelector('use').setAttribute('href', '#i-check'); span.textContent = 'کپی شد';
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(function () { btn.classList.remove('is-done'); btn.querySelector('use').setAttribute('href', '#i-copy'); span.textContent = old; }, 1500);
+  });
+  $('linkBtn').addEventListener('click', function () { writeHash(); copyText(location.href, 'لینک این تبدیل کپی شد'); });
+
+  for (var si = 0; si < 2; si++) { (function (btn) { btn.addEventListener('click', function () { state.fa = btn.getAttribute('data-fa') === '1'; store.set('uc.v1.fa', state.fa ? 'fa' : 'en'); update(); }); })(document.querySelectorAll('.seg button')[si]); }
+  $('themeBtn').addEventListener('click', function () {
+    applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    store.set('uc.v1.theme', document.documentElement.getAttribute('data-theme'));
+  });
+
+  window.addEventListener('hashchange', function () {
+    if (location.hash === lastHash) return;
+    var p = new URLSearchParams(location.hash.slice(1));
+    state.query = ''; searchEl.value = '';
+    applyHash();
+    lastHash = location.hash;
+  });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      peek.classList.toggle('show', !entries[0].isIntersecting && peekText.textContent !== '');
+    }, { threshold: 0 }).observe(resultCard);
+  }
+  peek.addEventListener('click', function () { resultCard.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+
+  /* ---------- init ---------- */
+  renderAuth();
+  var savedTheme = store.get('uc.v1.theme');
+  applyTheme(savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  state.fa = store.get('uc.v1.fa') !== 'en';
+  if (location.hash) applyHash(); else render();
+  lastHash = location.hash;
+  if (!location.hash) writeHash();
+  renderQuick();
+})();
+</script>
+</body>
+</html>
